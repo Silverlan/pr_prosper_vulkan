@@ -13,7 +13,7 @@ PR_EXPORT bool initialize_render_api(const std::string &engineName, bool enableV
 		if(info.vendor != prosper::Vendor::Nvidia) // Nsight Aftermath is only supported on Nvidia GPUs
 			return;
 		std::string err;
-		auto lib = pragma::get_engine()->GetClientState()->LoadLibraryModule("nsight_aftermath/pr_nsight_aftermath", {}, &err);
+		auto lib = pragma::NetworkState::LoadLibraryModule("nsight_aftermath/pr_nsight_aftermath", {}, &err);
 		if(!lib) {
 			Con::CWAR << "Failed to load Nsight Aftermath: " << err << Con::endl;
 			return;
